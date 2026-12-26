@@ -1,0 +1,18 @@
+package np.kittaraksha.engine
+import np.kittaraksha.engine.TxnType.*
+import kotlin.test.*
+class PortfolioTest {
+    private val book = FeeBook(); private fun t(id: Long, y: TxnType, date: String, q: Double, p: Double, s: String = "NABIL", a: String = "Main") = Txn(id, a, y, s, d(date), q, p)
+    @Test fun feesByDate() { assertEquals(400.0, book.of(100_000.0, d("2023-01-01"), false).commission + 30, 1e-6); assertEquals(333.0, book.of(100_000.0, d("2026-01-01"), false).commission, 1e-6); assertEquals(15.0, book.of(100_000.0, d("2026-01-01"), true).sebon, 1e-6); assertEquals(25.0, book.of(1.0, d("2026-01-01"), true).dp); assertEquals(10.0, book.of(100.0, d("2026-01-01"), false).commission); assertEquals(180.0, book.of(50_000.0, d("2026-01-01"), false).commission, 1e-6) }
+    @Test fun cgtByDateAndHolding() { assertEquals(7.5, book.cgtPct(d("2026-01-01"), 365)); assertEquals(5.0, book.cgtPct(d("2026-01-01"), 366)); assertEquals(10.0, book.cgtPct(d("2026-08-01"), 10)); assertEquals(5.0, book.cgtPct(d("2026-09-22"), 10)); assertEquals(3.75, book.cgtPct(d("2026-12-01"), 400)) }
+    @Test fun wacLotsAndTax() { val l = Portfolio.build(listOf(t(1, DEPOSIT, "2025-01-01", 1.0, 200_000.0, ""), t(2, BUY, "2025-01-02", 100.0, 500.0), t(3, BUY, "2026-10-01", 100.0, 600.0), t(4, SELL, "2026-12-01", 150.0, 700.0)), book)
+        val c1 = 50_000 * (1 + .0036 + .00015); val c2 = 60_000 * (1 + .00333 + .00015); val wac = (c1 + c2) / 200; val net = 105_000 * (1 - .00333 - .00015) - 25; val g = net / 150 - wac; val tax = 100 * g * .0375 + 50 * g * .05
+        val r = l.realized.single(); assertEquals(tax, r.tax, 1e-6); assertEquals(net - 150 * wac - tax, r.pnl, 1e-6); assertEquals(50.0, l.holdings.single().qty); assertEquals(wac, l.holdings.single().wac, 1e-9); assertEquals(d("2026-10-01"), l.holdings.single().lots.single().date); assertEquals(200_000 - c1 - c2 + net - tax, l.cash["Main"]!!, 1e-6) }
+    @Test fun lossPaysNoTax() { val l = Portfolio.build(listOf(t(1, BUY, "2026-01-01", 10.0, 500.0), t(2, SELL, "2026-02-01", 10.0, 400.0))); assertEquals(0.0, l.realized[0].tax); assertTrue(l.holdings.isEmpty()) }
+    @Test fun bonusLowersAverage() { val l = Portfolio.build(listOf(t(1, RIGHT, "2026-01-01", 100.0, 500.0), t(2, BONUS, "2026-02-01", 25.0, 100.0))); assertEquals(420.0, l.holdings[0].wac, 1e-9); assertEquals(125.0, l.holdings[0].qty) }
+    @Test fun oversellingIsRefusedAndAccountsStaySeparate() { val l = Portfolio.build(listOf(t(1, BUY, "2026-01-01", 10.0, 500.0), t(2, SELL, "2026-02-01", 10.0, 600.0, a = "Second"), t(3, SELL, "2025-12-01", 5.0, 600.0))); assertEquals(2, l.errors.size); assertEquals(10.0, l.holdings.single().qty) }
+    @Test fun missingPriceIsListed() { val v = Portfolio.value(Portfolio.build(listOf(t(1, BUY, "2026-01-01", 10.0, 500.0))), emptyMap()); assertEquals(listOf("NABIL"), v.missingPrices); assertEquals(0.0, v.unrealized) }
+    @Test fun csvRoundTrip() { val x = listOf(t(0, BUY, "2026-01-01", 10.0, 500.5).copy(note = "a, \"b\""), t(0, DEPOSIT, "2026-01-01", 1.0, 9.0, "")); assertEquals(x, Portfolio.fromCsv(Portfolio.toCsv(x))); assertFailsWith<ProviderFormatException> { Portfolio.fromCsv(Portfolio.toCsv(x) + "\nMain,BUY,X,bad,1,1,") } }
+    @Test fun stats() { val s = TradeStats.of(listOf(100.0, -50.0, 200.0, -50.0)); assertEquals(50.0, s.winRate); assertEquals(3.0, s.profitFactor); assertNull(TradeStats.of(listOf(1.0)).profitFactor); assertEquals(50.0, Portfolio.maxDrawdownPct(listOf(100.0, 200.0, 100.0, 150.0))) }
+    @Test fun allocationNeverOverspends() { val r = Allocation.simulate(100_000.0, listOf(Allocation.Plan("A", 500.0, 450.0, 30.0)), book, d("2026-12-01")); assertTrue(r.rows[0].cost <= 30_000 && r.rows[0].qty % 10 == 0 && r.warnings.isNotEmpty()) }
+}
