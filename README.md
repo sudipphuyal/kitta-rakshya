@@ -5,7 +5,7 @@
 A native Android app for the Nepal Stock Exchange (NEPSE). It collects end-of-day prices from two public sources, checks them against each other, scores shares with fixed rules, and tracks a portfolio. The priority is protecting capital, not producing BUY signals.
 
 - **Project owner:** Ajay Dhital
-- **Version:** 0.1.0 (26 December 2026), a test build for personal use
+- **Version:** 0.1.1 (26 December 2026), a test build for personal use
 - **Built with:** Kotlin and Jetpack Compose, Android 8 or newer. No server and no running cost.
 
 > **Warning:** the scanner's rules lost money in testing: -19.8% against -3.3% for NEPSE from February to December 2026. Do not trade real money on its signals. This is not investment advice.
@@ -28,7 +28,7 @@ The app works on the Android 14 emulator. It has not been tested on a physical p
 | Scanner rules that perform acceptably | New rules, tested on data that was not used to design them |
 | Test on a real phone | An Android phone |
 | Production-signed APK | The owner's signing key ([steps](kittaraksha-android/docs/INSTALL.md)) |
-| Official logo and fonts | Files from the owner. Do not draw a substitute logo |
+| Official logo and fonts | Files from the owner. The current shield icon is temporary, not the official logo |
 | Gmail login (optional) | The owner's Google Cloud project |
 | Pre-open, mid-session and 1D prices | An approved source. The app shows "unavailable" |
 | Official fee and tax rates | Confirmation from SEBON or tax notices; current rates come from news articles |
@@ -143,6 +143,7 @@ These come from the owner's specification. Get the owner's approval before chang
 | Add a price source | `Provider`, `Providers.kt`, `Sync.kt` | Set its `cluster` to the website it copies from. Sources in the same cluster never verify each other |
 | Database tables | `SCHEMA` in `Db.kt` | **Write a migration first.** `onUpgrade` stops the app on purpose until one exists, to protect users' records |
 | Data the user enters | `USER_TABLES` in `Db.kt` | Add new user tables here, or backups will miss them. Restore also requires every listed table, so keep older backups readable |
+| App icon | `ic_launcher_foreground.xml` and `ic_launcher_mono.xml` in `app/src/main/res/drawable/` | Replace with the official artwork, keeping it inside the middle two-thirds so phones do not crop it |
 | New release | `versionCode` in `app/build.gradle.kts` | Increase it every time |
 
 ## Things that are easy to get wrong

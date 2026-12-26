@@ -1,6 +1,6 @@
 # Completion matrix
 
-Version 0.1.0, 26 December 2026. "Tested" means an automated test or a check on the Android 14 emulator. **No physical phone has been used yet.**
+Version 0.1.1, 26 December 2026. "Tested" means an automated test or a check on the Android 14 emulator. **No physical phone has been used yet.**
 
 | Requirement | Status | Evidence or gap |
 |---|---|---|
@@ -21,7 +21,7 @@ Version 0.1.0, 26 December 2026. "Tested" means an automated test or a check on 
 | Price action and SMC | COMPLETE | No-repaint test passes; separate from the scanner |
 | Navigation and themes | PARTIAL | Five tabs, back and double-back checked. Approved typography not supplied |
 | Gmail login | MISSING | Needs the owner's Google Cloud project. Optional in the specification |
-| Official logo | MISSING | Not supplied. A plain colour tile is used |
+| Official logo | MISSING | Not supplied. A temporary shield icon is used, checked in the emulator's app list |
 | Production-signed APK | MISSING | The owner must create the signing key. The optimised build was checked with a test key |
 | Eight locked specifications, Phases 1-11, A-K categories | UNVERIFIED | Never supplied |
 

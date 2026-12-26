@@ -1,7 +1,7 @@
 # Install, build and back up
 
 ## Install on a phone (Android 8 or newer)
-1. Copy `dist/KittaRaksha-0.1.0-debug.apk` to the phone and open it.
+1. Copy `dist/KittaRaksha-0.1.1-debug.apk` to the phone and open it.
 2. Allow installation from that source when Android asks.
 3. Open the app and tap **Download market data**. Use Wi-Fi. It took about four minutes in testing.
 
