@@ -1,3 +1,4 @@
 # Local build tools (about 5.6 GB) and system files
 .tools/
 .DS_Store
+providers/

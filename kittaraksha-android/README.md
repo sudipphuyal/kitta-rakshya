@@ -1,10 +1,8 @@
-# KittaRaksha
+# KittaRaksha Android app
 
-Protect Your Shares. Trade With Discipline.
+Start with the [main README](../README.md). It covers status, structure, build steps and the rules for changing the code.
 
-A native Android app (Kotlin, Jetpack Compose) for NEPSE research and portfolio tracking. For personal use. Not investment advice.
-
-- [Install and build](docs/INSTALL.md)
-- [What is finished and what is not](docs/COMPLETION.md)
+- [Install, build and back up](docs/INSTALL.md)
+- [Completion matrix](docs/COMPLETION.md)
 - [Scanner rules](docs/SCANNER_RULES.md)
 - [Architecture and data sources](docs/ARCHITECTURE.md)
